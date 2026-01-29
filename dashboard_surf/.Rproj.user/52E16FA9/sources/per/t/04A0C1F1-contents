@@ -1,0 +1,122 @@
+---
+title: "Themed dashboard"
+output: 
+  flexdashboard::flex_dashboard:
+    orientation: columns
+    vertical_layout: fill
+    theme:
+      bg: "#101010"
+      fg: "#FDF7F7"
+      primary: "#ED79F9"
+      secondary: "#4CC9F0"
+      success: "#2EC4B6"
+      warning: "#FFB703"
+      danger: "#EF476F"
+      base_font:
+        google: Prompt
+      code_font:
+        google: JetBrains Mono
+---
+
+```{r setup, include=FALSE}
+library(flexdashboard)
+library(tidyverse)
+library(DT)
+library(plotly)
+library(bslib)
+```
+
+```{r}
+cleaned_surf = read.csv("Surf_clean.csv")
+
+cleaned_surf = cleaned_surf %>%
+  mutate(
+    wave_score = ifelse(wave_mean >= 1, 50, 0),
+    wind_score = pmax(0, 30 * (1 - wind_speed / 50)),
+    direction_score = ifelse(is_north_wind, 20, 0),
+    sea_quality_score = wave_score + wind_score + direction_score
+  )
+
+best_moment = cleaned_surf %>%
+  slice_max(sea_quality_score, n = 1, with_ties = FALSE)
+
+highest_wave = max(cleaned_surf$wave_mean)
+```
+
+Column
+-------------------------------------
+
+### **Best moment to surf**
+
+```{r}
+valueBox(
+  paste(best_moment$Date, "-", best_moment$hour),
+  icon = "clock",
+  color = "primary"
+)
+```
+
+### **Highest wave of the week**
+
+```{r}
+valueBox(
+  paste(round(highest_wave, 2), "m"),
+  icon = "water",
+  color = "info"
+)
+```
+
+### *Sea Quality Grade*
+
+```{r}
+gauge(
+  best_moment$sea_quality_score,
+  min = 0,
+  max = 100,
+  gaugeSectors(
+    success = c(70, 100),
+    warning = c(40, 69),
+    danger = c(0, 39)
+  )
+)
+```
+
+Column
+-------------------------------------
+
+### Average wave size over time
+
+```{r}
+plot_ly(
+  cleaned_surf,
+  x = seq_len(nrow(cleaned_surf)),
+  y = ~wave_mean,
+  type = "scatter",
+  mode = "lines"
+)
+```
+
+### Wind speed over time
+
+```{r}
+plot_ly(
+  cleaned_surf,
+  x = seq_len(nrow(cleaned_surf)),
+  y = ~wind_speed,
+  type = "scatter",
+  mode = "lines"
+)
+```
+
+Column
+-------------------------------------
+
+### Surf conditions table
+
+```{r}
+datatable(
+  cleaned_surf %>%
+    select(Date, hour, wave_mean, wind_direction),
+  options = list(pageLength = 10)
+)
+```

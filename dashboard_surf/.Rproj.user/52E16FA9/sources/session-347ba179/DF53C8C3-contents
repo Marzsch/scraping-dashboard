@@ -1,0 +1,106 @@
+---
+title: "Surf Conditions Dashboard – Bordeaux Area"
+output:
+  flexdashboard::flex_dashboard:
+    orientation: rows
+    vertical_layout: fill
+runtime: shiny
+---
+
+```{r setup, echo=FALSE}
+library(flexdashboard)
+library(tidyverse)
+library(DT)
+
+surf <- read.csv("Surf_clean.csv", stringsAsFactors = FALSE)
+
+surf <- surf %>%
+  mutate(time_label = paste(Date, hour))
+```
+
+```{r kpi, echo=FALSE}
+surf <- surf %>%
+  mutate(
+    sea_score =
+      pmin(wave_mean / 1.0, 1) * 50 +
+      pmin(wind_speed / 50, 1) * 30 +
+      ifelse(is_north_wind, 20, 0)
+  )
+
+best_moment <- surf %>%
+  arrange(desc(sea_score)) %>%
+  slice(1)
+
+max_wave <- max(surf$wave_mean, na.rm = TRUE)
+```
+
+Row
+-------------------------------------
+
+### 🌊 Mean Wave Height Over Time
+```{r}
+ggplot(surf, aes(x = time_label, y = wave_mean, group = 1)) +
+  geom_line(color = "steelblue") +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
+  labs(x = "Date and time", y = "Wave height (m)")
+```
+
+### 🌬️ Wind Speed Over Time
+```{r}
+ggplot(surf, aes(x = time_label, y = wind_speed, group = 1)) +
+  geom_line(color = "darkgreen") +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
+  labs(x = "Date and time", y = "Wind speed (km/h)")
+```
+
+Row
+-------------------------------------
+
+### 📋 Surf Conditions (sorted by quality)
+```{r}
+datatable(
+  surf %>%
+    arrange(desc(sea_score)) %>%
+    select(Date, hour, wave_mean, wind_speed, wind_direction, sea_score),
+  options = list(pageLength = 8)
+)
+```
+
+Row
+-------------------------------------
+
+### ⭐ Best Time to Surf
+```{r}
+valueBox(
+  paste(best_moment$Date, "-", best_moment$hour),
+  icon = "fa-sun",
+  color = "success"
+)
+```
+
+### 🌊 Highest Wave of the Week
+```{r}
+valueBox(
+  paste0(round(max_wave, 2), " m"),
+  icon = "fa-water",
+  color = "primary"
+)
+```
+
+Row
+-------------------------------------
+
+### 🌈 Sea Quality Index
+```{r}
+gauge(
+  best_moment$sea_score,
+  min = 0,
+  max = 100,
+  symbol = "%",
+  gaugeSectors(
+    success = c(70, 100),
+    warning = c(40, 70),
+    danger = c(0, 40)
+  )
+)
+```

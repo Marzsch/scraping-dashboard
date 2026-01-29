@@ -1,0 +1,43 @@
+Date,hour,waves_size,wind_speed,wind_direction
+Vendredi 9 Janvier,06:00,5.2-7.8,53,Ouest Nord Ouest
+Vendredi 9 Janvier,09:00,5.2-7.8,52,Ouest
+Vendredi 9 Janvier,12:00,5.4-8.1,57,Ouest Nord Ouest
+Vendredi 9 Janvier,15:00,5.3-8.0,53,Ouest Nord Ouest
+Vendredi 9 Janvier,18:00,5.0-7.6,50,Nord Ouest
+Vendredi 9 Janvier,21:00,4.7-7.1,48,Nord Ouest
+Samedi 10 Janvier,06:00,4.0-6.0,32,Nord Ouest
+Samedi 10 Janvier,09:00,3.7-5.6,33,Nord Ouest
+Samedi 10 Janvier,12:00,3.6-5.4,35,Nord Ouest
+Samedi 10 Janvier,15:00,3.5-5.2,33,Nord Ouest
+Samedi 10 Janvier,18:00,3.3-4.9,29,Nord Ouest
+Samedi 10 Janvier,21:00,3.1-4.6,24,Nord Nord Ouest
+Dimanche 11 Janvier,06:00,2.3-3.5,15,Sud Est
+Dimanche 11 Janvier,09:00,2.1-3.1,18,Sud Est
+Dimanche 11 Janvier,12:00,1.8-2.7,22,Sud Sud Est
+Dimanche 11 Janvier,15:00,1.6-2.4,24,Sud Sud Est
+Dimanche 11 Janvier,18:00,1.4-2.1,25,Sud
+Dimanche 11 Janvier,21:00,1.3-2.0,23,Sud Sud Est
+Lundi 12 Janvier,06:00,1.7-2.6,27,Sud
+Lundi 12 Janvier,09:00,1.9-2.9,33,Sud
+Lundi 12 Janvier,12:00,2.1-3.1,33,Sud Sud Ouest
+Lundi 12 Janvier,15:00,2.3-3.4,32,Sud
+Lundi 12 Janvier,18:00,2.4-3.6,31,Sud
+Lundi 12 Janvier,21:00,2.4-3.6,32,Sud
+Mardi 13 Janvier,06:00,2.0-3.0,24,Sud Est
+Mardi 13 Janvier,09:00,2.0-3.0,33,Sud Sud Est
+Mardi 13 Janvier,12:00,2.3-3.4,35,Sud
+Mardi 13 Janvier,15:00,2.4-3.6,38,Sud Sud Ouest
+Mardi 13 Janvier,18:00,2.3-3.4,36,Sud Sud Ouest
+Mardi 13 Janvier,21:00,2.2-3.3,35,Sud
+Mercredi 14 Janvier,06:00,2.5-3.8,31,Ouest Sud Ouest
+Mercredi 14 Janvier,09:00,2.8-4.2,33,Ouest Sud Ouest
+Mercredi 14 Janvier,12:00,2.9-4.4,27,Ouest
+Mercredi 14 Janvier,15:00,2.9-4.4,25,Ouest
+Mercredi 14 Janvier,18:00,3.0-4.6,22,Ouest
+Mercredi 14 Janvier,21:00,3.0-4.5,18,Ouest
+Jeudi 15 Janvier,06:00,2.2-3.3,22,Sud Ouest
+Jeudi 15 Janvier,09:00,2.0-3.0,23,Sud Sud Ouest
+Jeudi 15 Janvier,12:00,1.8-2.7,23,Sud
+Jeudi 15 Janvier,15:00,1.7-2.6,21,Sud Sud Est
+Jeudi 15 Janvier,18:00,1.6-2.4,21,Sud Est
+Jeudi 15 Janvier,21:00,1.5-2.3,23,Sud Est
